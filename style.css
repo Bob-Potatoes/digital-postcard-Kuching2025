@@ -93,14 +93,16 @@ button:hover {
   }
 
   button {
-    width: 85%;
-    font-size: 15px;
+    width: 70%;          /* narrower button */
+    font-size: 13px;     /* smaller text */
+    padding: 8px 16px;   /* less padding so it looks compact */
+    border-radius: 10px; /* slightly smaller rounded corners */
   }
 
 .song-caption {
-  font-size: 0.5rem;       /* a bit smaller than normal text */
+  font-size: 0.75rem;       /* a bit smaller than normal text */
   font-weight: 500;        /* medium weight for clarity */
-  color: #6a4c93;          /* muted purple accent */
+  color: #222;          /* muted purple accent */
   margin: 10px 0 6px;      /* extra spacing above, tighter below */
   letter-spacing: 0.3px;   /* slight spacing for readability */
   line-height: 1.4;        /* balanced line height */
