@@ -1,6 +1,6 @@
 body {
   font-family: 'Comic Sans MS', cursive, sans-serif;
-  background: linear-gradient(180deg, #fff9c4, #ffffff); /* light yellow to white */
+  background: linear-gradient(180deg, #fff9c4, #ffffff);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -9,9 +9,10 @@ body {
   margin: 0;
   padding: 20px;
   transition: background 0.3s ease-in-out;
+  line-height: 1.6; /* better readability */
 }
 
-/* Cards remain white for readability */
+/* Cards */
 .card {
   display: none;
   background: white;
@@ -31,54 +32,79 @@ body {
 h2 {
   color: #2d3436;
   margin-bottom: 10px;
+  font-family: 'Trebuchet MS', Arial, sans-serif; /* cleaner heading font */
+  font-size: 1.4rem;
 }
 
 p {
   font-size: 1rem;
   color: #333;
+  font-family: 'Verdana', 'Segoe UI', sans-serif; /* cleaner body font */
 }
 
-/* Button mostly white, outlined in yellow-ochre */
+/* Button */
 button {
   margin-top: 20px;
   padding: 12px 22px;
   background: white;
   color: #2d3436;
-  border: 2px solid #d4a017; /* yellow-ochre border */
+  border: 2px solid #d4a017;
   border-radius: 12px;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
   transition: all 0.3s ease, box-shadow 0.3s ease;
   position: relative;
-  box-shadow: 0 4px 12px rgba(212,160,23,0.3); /* soft yellow-ochre glow */
+  box-shadow: 0 4px 12px rgba(212,160,23,0.3);
 }
 
 button:hover {
   transform: scale(1.05);
-  box-shadow: 0 6px 18px rgba(212,160,23,0.5); /* stronger glow on hover */
+  box-shadow: 0 6px 18px rgba(212,160,23,0.5);
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+/* Captions */
+.song-caption {
+  font-style: italic; /* no italics for mobile readability */
+  font-weight: 500;
+  margin: 8px 0;
+  font-size: 14px;
+  color: #555;
+  line-height: 1;
 }
 
 /* Mobile-friendly layout */
 @media (max-width: 600px) {
+  body {
+    font-size: 16px; /* slightly larger base font */
+  }
+
   .card {
     width: 95%;
     padding: 16px;
+  }
+
+  h2 {
+    font-size: 1.2rem; /* smaller headings for narrow screens */
+  }
+
+  p {
+    font-size: 0.95rem;
   }
 
   button {
     width: 85%;
     font-size: 15px;
   }
-}
 
 .song-caption {
-  font-style: italic;
-  margin: 8px 0;
-  color: #555;
+  font-size: 0.5rem;       /* a bit smaller than normal text */
+  font-weight: 500;        /* medium weight for clarity */
+  color: #6a4c93;          /* muted purple accent */
+  margin: 10px 0 6px;      /* extra spacing above, tighter below */
+  letter-spacing: 0.3px;   /* slight spacing for readability */
+  line-height: 1.4;        /* balanced line height */
+  text-align: center;      /* centered under each song */
+}
+
 }
