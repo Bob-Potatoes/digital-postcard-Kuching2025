@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Postcard: Kuching 2025</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card active" id="card1">
+    <h2>Hello there! 🐍</h2>
+    <p>Here's a digital postcard for your time here</p>
+  </div>
+
+  <div class="card" id="card2">
+    <h2>Hello there! 🐍🐍</h2>
+    <p>Hopefully, it encourages you to come back more often </p>
+  </div>
+
+  <div class="card" id="card3">
+    <h2>Hello there! 🐍🐍🐍</h2>
+    <p>Don't forget that you have family and friends here too!</p>
+  </div>
+
+  <div class="card" id="card4">
+    <h2>Hello there! 🐍🐍🐍🐍</h2>
+    <p>Ummm... yea that's about it. Your gift awaits... Toodles </p>
+  </div>
+
+  <div class="card" id="card5">
+    <h2>Hello there! 🐍🐍🐍🐍🐍</h2>
+    <p>Click "Next" to redeem a gift</p>
+  </div>
+
+  <div class="card" id="card6">
+  <h2>🎶 For You Songs 🎶</h2>
+  <p>Some songs that may provide comfort during your rough times!!</p>
+
+  <!-- Song 1 -->
+  <p class="song-caption">Song 1: Motivation</p>
+  <iframe style="border-radius:12px"
+          src="https://open.spotify.com/embed/track/3gVYa5bvsuvBegKEIEY8Mk?utm_source=generator"
+          width="100%" height="152" frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"></iframe>
+
+  <!-- Song 2 -->
+  <p class="song-caption">Song 2: Comfort </p>
+  <iframe style="border-radius:12px; margin-top: 10px;"
+          src="https://open.spotify.com/embed/track/4VI7berVSzuaBt1BGrBksC?utm_source=generator"
+          width="100%" height="152" frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"></iframe>
+
+  <!-- Song 3 -->
+  <p class="song-caption">Song 3: Vibes</p>
+  <iframe style="border-radius:12px; margin-top: 10px;"
+          src="https://open.spotify.com/embed/track/2hJNZcuMgdH4Zv9W7oBDFv?utm_source=generator"
+          width="100%" height="152" frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"></iframe>
+
+  <!-- Song 4 -->
+  <p class="song-caption">Song 4: Nostalgic</p>
+  <iframe style="border-radius:12px; margin-top: 10px;"
+          src="https://open.spotify.com/embed/track/3E6iea9uEmB7gRru4lyP6h?utm_source=generator"
+          width="100%" height="152" frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"></iframe>
+
+  <!-- Song 5 -->
+  <p class="song-caption">Song 5: Vibes v2 </p>
+  <iframe style="border-radius:12px; margin-top: 10px;" 
+          src="https://open.spotify.com/embed/track/3CB5Sjh1COpbybWyOYljzQ?utm_source=generator" 
+          width="100%" height="152" frameBorder="0" 
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+          loading="lazy"></iframe>
+
+</div>
+
+
+  <button id="nextBtn">Next</button>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const nextBtn = document.getElementById('nextBtn');
+    let current = 0;
+    let moveCount = 0;
+    const maxMoves = 5;
+
+    nextBtn.addEventListener('click', () => {
+      // If user is on card 5 (index 4)
+      if (current === 4 && moveCount < maxMoves) {
+        moveCount++;
+
+        // Change text based on click count
+        if (moveCount === 1) nextBtn.textContent = "Click me";
+        else if (moveCount === 2) nextBtn.textContent = "Click me again";
+        else if (moveCount === 3) nextBtn.textContent = "Don't click me";
+        else if (moveCount === 4) nextBtn.textContent = "Don't click me?";
+
+        // Random movement
+        const randomX = Math.floor(Math.random() * 300) - 150; // wider horizontal range
+        const randomY = Math.floor(Math.random() * 200) - 100; // vertical range
+        const rotate = Math.floor(Math.random() * 60) - 30; // random tilt
+        const scale = 1 + moveCount * 0.1;
+
+        nextBtn.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${rotate}deg) scale(${scale})`;
+
+        // Stop movement until final click
+        if (moveCount < maxMoves) return;
+      }
+
+      // Move to next card
+      cards[current].classList.remove('active');
+      current++;
+
+      // Show next card
+      cards[current].classList.add('active');
+
+      // Hide button on final card
+      if (current === cards.length - 1) {
+        nextBtn.style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>
